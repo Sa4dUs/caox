@@ -1,0 +1,15 @@
+[package]
+name = "caox"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+askama = "0.14.0"
+axum = "0.8.7"
+fluent = "0.17.0"
+fluent-bundle = "0.16.0"
+lazy_static = "1.5.0"
+once_cell = "1.21.3"
+serde = { version = "1.0.228", features = ["derive"] }
+tokio = { version = "1.48.0", features = ["macros", "rt-multi-thread"] }
+unic-langid = "0.9.6"
