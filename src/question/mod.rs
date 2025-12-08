@@ -8,9 +8,9 @@ pub struct Question {
 }
 
 impl Question {
-    pub fn new(id: Uuid, question: &str) -> Question {
+    pub fn new(question: &str) -> Question {
         Self {
-            id,
+            id: Uuid::new_v4(),
             question: question.into(),
         }
     }
