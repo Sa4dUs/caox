@@ -1,28 +1,25 @@
 use std::fs;
 
 use caox::db::json_db::JsonDB;
+use uuid::Uuid;
 
 use crate::db::{
     it_loads_empty_questions_without_data, it_loads_questions_with_data, it_removes_questions,
     it_removes_questions_by_id, it_updates_questions,
 };
 
-fn create_db() -> JsonDB<&'static str> {
-    fs::create_dir("./temp").ok();
-    JsonDB::new("./temp/app_data.json")
-}
-
-fn cleanup() {
-    fs::remove_dir_all("./temp").unwrap();
+fn create_db() -> (JsonDB<String>, String) {
+    let name = format!("{}.json", Uuid::new_v4());
+    (JsonDB::new(name.clone()), name)
 }
 
 fn test<T>(f: T) -> anyhow::Result<()>
 where
-    T: FnOnce(JsonDB<&'static str>) -> anyhow::Result<()>,
+    T: FnOnce(JsonDB<String>) -> anyhow::Result<()>,
 {
-    let db = create_db();
+    let (db, name) = create_db();
     let res = f(db);
-    cleanup();
+    fs::remove_file(name)?;
     res
 }
 
