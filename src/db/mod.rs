@@ -10,5 +10,5 @@ pub trait QuestionDB {
     fn add_question(&mut self, question: Question) -> Result<()>;
     fn update_question(&mut self, question: Question) -> Result<()>;
     fn remove_question(&mut self, question: &Question) -> Result<()>;
-    fn remove_question_by_id(&mut self, id: Uuid) -> Result<()>;
+    fn remove_question_by_id(&mut self, id: &Uuid) -> Result<()>;
 }

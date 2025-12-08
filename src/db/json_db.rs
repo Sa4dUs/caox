@@ -13,14 +13,12 @@ pub struct JsonDB {
 impl JsonDB {
     pub fn new(path: &str) -> JsonDB {
         let path = format!("{path}/app_data.json");
-        Self{
-            path
-        }
+        Self { path }
     }
 
     fn save(&self, data: &Vec<Question>) -> Result<()> {
         let data_json = serde_json::to_string_pretty(&data)?;
-        fs::write(&self.path, data_json);
+        fs::write(&self.path, data_json)?;
         Ok(())
     }
 }
@@ -45,7 +43,6 @@ impl QuestionDB for JsonDB {
         let mut questions = self.get_all_questions()?;
         questions.push(question);
         self.save(&questions)
-
     }
 
     fn update_question(&mut self, question: Question) -> Result<()> {
@@ -65,9 +62,9 @@ impl QuestionDB for JsonDB {
         self.save(&questions)
     }
 
-    fn remove_question_by_id(&mut self, id: Uuid) -> Result<()> {
+    fn remove_question_by_id(&mut self, id: &Uuid) -> Result<()> {
         let mut questions = self.get_all_questions()?;
-        questions.retain(|q| q.id != id);
+        questions.retain(|q| q.id != *id);
         self.save(&questions)
     }
 }

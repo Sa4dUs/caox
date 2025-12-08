@@ -1,7 +1,6 @@
 use fluent_bundle::{FluentBundle, FluentResource};
 use std::collections::HashMap;
 use std::fs;
-use std::str::pattern;
 use unic_langid::LanguageIdentifier;
 
 pub struct I18n {
